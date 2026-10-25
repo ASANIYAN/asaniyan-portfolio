@@ -77,7 +77,7 @@ const Navbar = () => {
               </span>
               <span className="relative h-[22px] overflow-hidden text-[18px] font-semibold tracking-[-0.7px] leading-[22px] text-black">
                 <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
-                  Asaniyan™
+                  Asaniyan
                 </span>
                 <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
                   Ayomide
@@ -288,7 +288,7 @@ const Navbar = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
             </span>
             <span className="hidden sm:inline-block text-[15px] font-semibold tracking-[-0.6px] text-black">
-              Asaniyan™
+              Asaniyan
             </span>
           </button>
 

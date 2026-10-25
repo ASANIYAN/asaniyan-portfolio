@@ -73,7 +73,7 @@ const Help = () => {
               <div className="inline-flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-black" />
                 <span className="text-[18px] font-semibold tracking-[-0.7px] text-black">
-                  Asaniyan™
+                  Asaniyan
                 </span>
               </div>
               <h2 className="mono-editorial-h2 text-[28px] sm:text-[36px] md:text-[48px] text-black max-w-[820px]">

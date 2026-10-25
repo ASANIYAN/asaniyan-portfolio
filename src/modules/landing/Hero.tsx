@@ -315,7 +315,7 @@ const Hero = () => {
                 <div className="col-span-2 sm:col-span-1 flex items-center justify-between gap-2">
                   <span className="h-2 w-2 rounded-full bg-black shrink-0" />
                   <span className="hero-reveal mono-meta text-black whitespace-nowrap">
-                    © {new Date().getFullYear()} Asaniyan™
+                    © {new Date().getFullYear()} Asaniyan
                   </span>
                 </div>
               </div>
@@ -324,7 +324,7 @@ const Hero = () => {
             {/* Bottom Massive Display Title (Mōno™ 176px Neo-Grotesque Header) */}
             <div className="pt-1">
               <h1 className="hero-reveal mono-hero-title text-[52px] min-[400px]:text-[64px] sm:text-[96px] md:text-[132px] lg:text-[168px] xl:text-[184px] text-black select-none">
-                Asaniyan™
+                Asaniyan
               </h1>
             </div>
           </div>

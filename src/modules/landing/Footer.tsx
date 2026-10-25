@@ -56,7 +56,7 @@ const Footer = () => {
                 <span className="h-2 w-2 rounded-full bg-black" />
               </span>
               <span className="text-[22px] font-semibold tracking-[-0.8px] text-white">
-                Asaniyan™
+                Asaniyan
               </span>
             </button>
 
