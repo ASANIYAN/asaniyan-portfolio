@@ -22,15 +22,33 @@ const Home = () => {
   }, [location.hash]);
 
   return (
-    <section>
+    <main className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
       <Navbar />
       <Hero />
-      <Experience />
-      <Help />
+
+      {/* Curved Horizon: Dark Hero Underlay (#141414) -> Off-White Works (#f5f5f5) */}
+      <div className="mono-curve-wrapper bg-[#141414] -mt-[1px]">
+        <div className="mono-curve-top bg-[#f5f5f5]" />
+      </div>
+
       <Works />
+
+      {/* Curved Horizon: Off-White Works (#f5f5f5) -> White Help/About (#ffffff) */}
+      <div className="mono-curve-wrapper bg-white -mt-[1px]">
+        <div className="mono-curve-bottom bg-[#f5f5f5]" />
+      </div>
+
+      <Help />
+
+      {/* Curved Horizon: White Help (#ffffff) -> Black Experience (#000000) */}
+      <div className="mono-curve-wrapper bg-white -mb-[1px]">
+        <div className="mono-curve-top bg-black" />
+      </div>
+
+      <Experience />
       <Talk />
       <Footer />
-    </section>
+    </main>
   );
 };
 
