@@ -80,7 +80,7 @@ const Footer = () => {
               <ul className="space-y-2.5">
                 {[
                   { label: "Home", action: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-                  { label: "Work (6)", action: () => scrollToSection("works") },
+                  { label: "Work (7)", action: () => scrollToSection("works") },
                   { label: "Experience", action: () => scrollToSection("experience") },
                   { label: "Capabilities", action: () => scrollToSection("services") },
                   { label: "Musings / Blog", action: () => navigate("/blog") },

@@ -30,6 +30,11 @@ const tickerProjectsRowOne = [
     image: "/images/projects/meridian.jpg",
   },
   {
+    name: "Recall",
+    meta: "Local-First PWA (©26)",
+    image: "/images/projects/recall.jpg",
+  },
+  {
     name: "Lyncs",
     meta: "Redis Streams Analytics (©25)",
     image: "/images/projects/lyncs.jpg",
@@ -300,7 +305,7 @@ const Hero = () => {
                     variant="light"
                     onClick={() => scrollToSection("works")}
                   >
-                    View work (6)
+                    View work (7)
                   </MonoButton>
                 </div>
               </div>

@@ -78,6 +78,27 @@ const projects: Project[] = [
   },
   {
     index: "04",
+    year: "©26",
+    name: "Recall",
+    tagline: "Local-First Technical Flashcard Engine & Offline PWA",
+    description:
+      "A local-first flashcard app built for learning programming languages and technical material without accounts, servers, or gamified streaks. Everything runs in the browser on top of IndexedDB and works fully offline as an installable PWA. Instead of daily activity points, each card moves through four mastery states (New, Shaky, Solid, and Mastered) computed directly from your review history, with keyboard-first grading, fenced code block support, JSON portability, and per-deck mastery trend charts.",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "IndexedDB",
+      "PWA",
+      "Recharts",
+      "Vitest",
+    ],
+    image: "/images/projects/recall.jpg",
+    imageAlt:
+      "Recall local-first flashcard application landing page and interactive keyboard-graded demo card",
+    live: "https://recall-pi-six.vercel.app",
+    repo: "https://github.com/ASANIYAN/recall",
+  },
+  {
+    index: "05",
     year: "©25",
     name: "Lyncs",
     tagline: "High-Throughput URL Shortener & Redis Streams Worker",
@@ -90,7 +111,7 @@ const projects: Project[] = [
     repo: "https://github.com/ASANIYAN/lyncs-frontend",
   },
   {
-    index: "05",
+    index: "06",
     year: "©24",
     name: "Payment Gateway",
     tagline: "Fault-Tolerant Financial State Machine & Circuit Breaker",
@@ -103,7 +124,7 @@ const projects: Project[] = [
     repo: "https://github.com/ASANIYAN/payment-gateway",
   },
   {
-    index: "06",
+    index: "07",
     year: "©24",
     name: "MagikInterior",
     tagline: "Asynchronous AI Room Redesign Pipeline",

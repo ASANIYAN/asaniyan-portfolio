@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 
 const navItems = [
   { label: "Home", id: "hero", type: "scroll" as const },
-  { label: "Work (6)", id: "works", type: "scroll" as const },
+  { label: "Work (7)", id: "works", type: "scroll" as const },
   { label: "Experience", id: "experience", type: "scroll" as const },
   { label: "Craft", id: "services", type: "scroll" as const },
   { label: "Musings", id: "/blog", type: "route" as const },
