@@ -11,7 +11,7 @@
   --body: 18px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: max(clamp(20px, 3.2vw, 48px), calc((100vw - 1560px) / 2));
-  --f: clamp(29px, 3.75vw, 60px);
+  --f: clamp(27px, 3.2vw, 52px);
   --serif: "Literata", Georgia, serif;
   --sans: "Onest", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
@@ -200,59 +200,6 @@
   .button:active {
     transform: scale(0.97);
   }
-  /* merge */
-  .merge {
-    position: relative;
-    height: 100svh;
-    min-height: 560px;
-    overflow: hidden;
-    background: #fff;
-  }
-  .half {
-    position: absolute;
-    inset: 0 0 50%;
-    background: var(--peach);
-  }
-  .half.lower {
-    inset: 50% 0 0;
-    background: var(--mint);
-  }
-  .sentence {
-    position: absolute;
-    left: var(--pad);
-    right: var(--pad);
-    top: 50%;
-    font: 600 clamp(40px, 6.2vw, 104px)/1.06 var(--serif);
-    letter-spacing: -0.045em;
-  }
-  .sentence span {
-    display: inline-block;
-    white-space: pre;
-  }
-  .sentence div:not(:first-child) {
-    display: inline;
-  }
-  .sentence.final {
-    visibility: hidden;
-    translate: 0 -50%;
-  }
-  .captions {
-    position: absolute;
-    left: var(--pad);
-    right: var(--pad);
-    bottom: 40px;
-    list-style: none;
-    padding: 0;
-    height: 3.2em;
-  }
-  .captions li {
-    position: absolute;
-    bottom: 0;
-    max-width: 44ch;
-    font-weight: 500;
-    font-size: clamp(18px, 1.6vw, 24px);
-    line-height: 1.35;
-  }
   /* rest */
   .section {
     padding: clamp(80px, 10vw, 160px) var(--pad) 0;
@@ -267,25 +214,39 @@
     margin-top: 48px;
     border-top: 2px solid var(--ink);
   }
-  .jobs div {
+  .jobs article {
     display: grid;
-    grid-template-columns: 3fr 6fr 3fr;
-    gap: 8px 32px;
-    padding: 24px 0;
+    grid-template-columns: 4fr 8fr;
+    gap: 16px 32px;
+    padding: clamp(28px, 3vw, 44px) 0;
     border-bottom: 1px solid var(--line);
   }
-  .jobs dt {
-    font: 600 28px/1.2 var(--serif);
-    letter-spacing: -0.02em;
+  .jobs h3 {
+    font: 600 clamp(26px, 2.4vw, 36px)/1.2 var(--serif);
+    letter-spacing: -0.025em;
+    margin-bottom: 6px;
   }
-  .jobs dd:last-child {
+  .jobs header p {
     color: var(--muted);
-    text-align: right;
+  }
+  .jobs article > div {
+    max-width: 62ch;
+  }
+  .jobs article > div > p {
+    font-weight: 500;
+  }
+  .jobs ul {
+    list-style: disc;
+    margin-top: 14px;
+    padding-left: 1.2em;
+  }
+  .jobs li {
+    margin-top: 8px;
   }
   .project {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: 24px clamp(28px, 4vw, 64px);
+    gap: 20px clamp(28px, 4vw, 64px);
     margin-top: clamp(56px, 7vw, 110px);
   }
   .project img {
@@ -300,7 +261,6 @@
   .project h3 {
     font: 600 clamp(28px, 3vw, 44px)/1.1 var(--serif);
     letter-spacing: -0.03em;
-    margin-top: 20px;
   }
   .project > div > p {
     max-width: 58ch;
@@ -315,44 +275,11 @@
   .project nav a {
     padding: 10px 0;
   }
-  .project aside {
-    align-self: start;
-    background: var(--mint);
-    color: #083f2f;
-    padding: 20px 22px;
-    border-radius: 10px;
-    position: relative;
-  }
-  .project aside::before {
-    content: "";
-    position: absolute;
-    right: 100%;
-    top: 34px;
-    width: clamp(28px, 4vw, 64px);
-    height: 2px;
-    background: var(--green);
-  }
-  .project aside b {
-    display: block;
-    margin-bottom: 4px;
-  }
-  .project aside a {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 8px 0;
-    font-weight: 500;
-    font-size: var(--small);
-  }
   .project.flip {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
-  .project.flip aside {
-    order: -1;
-    background: var(--mint);
-  }
-  .project.flip aside::before {
-    right: auto;
-    left: 100%;
+  .project.flip .media {
+    order: 1;
   }
   /* playable */
   .claim-game {
@@ -448,11 +375,33 @@
     color: #d3c1ac;
     margin-top: 6px;
   }
-  .also {
-    margin-top: clamp(64px, 8vw, 120px);
-    font: 400 clamp(22px, 2.3vw, 34px)/1.4 var(--serif);
-    letter-spacing: -0.015em;
-    max-width: 38ch;
+  .more {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(56px, 6vw, 96px) clamp(28px, 4vw, 64px);
+    margin-top: clamp(72px, 9vw, 140px);
+  }
+  .more .project {
+    display: block;
+    margin: 0;
+  }
+  .more .media + div {
+    margin-top: 20px;
+  }
+  .more .project:last-child {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .about {
+    margin-top: 28px;
+    max-width: 46ch;
+    font: 400 clamp(21px, 1.9vw, 28px)/1.45 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .contact .intro {
+    margin-top: 18px;
+    max-width: 40ch;
   }
   .posts {
     list-style: none;
@@ -726,17 +675,11 @@
     .unplugged .cable svg:last-child {
       transform: translateX(58px);
     }
-    .sentence {
-      font-size: 10.2vw;
-    }
-    .sentence div:not(:first-child) {
-      display: block;
-    }
-    .jobs div {
+    .jobs article {
       grid-template-columns: 1fr;
     }
-    .jobs dd:last-child {
-      text-align: left;
+    .more {
+      grid-template-columns: 1fr;
     }
     .posts a {
       grid-template-columns: 1fr;
@@ -751,9 +694,6 @@
     .slots button {
       font-size: 27px;
     }
-    .project.flip aside {
-      order: 0;
-    }
     .claim .button {
       flex: 1;
     }
@@ -766,40 +706,23 @@
     .contact {
       grid-template-columns: 1fr;
     }
-    .project aside::before,
-    .project.flip aside::before {
-      right: auto;
-      left: 30px;
-      top: auto;
-      bottom: 100%;
-      width: 2px;
-      height: 24px;
+    .project.flip .media {
+      order: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .merge {
-      height: auto;
-      min-height: 0;
-      padding: 56px var(--pad);
-      display: grid;
-      gap: 32px;
-    }
-    .merge .half,
-    .merge .from-you,
-    .merge .from-me {
-      display: none;
-    }
-    .merge .sentence,
-    .merge .captions,
-    .merge .captions li {
-      position: static;
-      visibility: visible;
-      translate: none;
-      height: auto;
-    }
     * {
       transition: none !important;
       animation: none !important;
+    }
+  }
+  @media (max-width: 385px) {
+    .site-nav a.name {
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .site-nav nav {
+      gap: 12px;
     }
   }
 }

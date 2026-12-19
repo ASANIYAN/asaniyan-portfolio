@@ -4,14 +4,17 @@ const EMAIL = "ayomidepaulasaniyan@gmail.com";
 
 /** Closes every page. Opens the visitor's own email app, so no keys or forms. */
 const Contact = () => {
-  const [message, setMessage] = useState("Hi Ayomide, I'm working on ");
+  const [message, setMessage] = useState("Hi Ayomide, ");
   const subject = encodeURIComponent("Hello from your portfolio");
   const href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(message)}`;
 
   return (
     <section className="contact" id="contact">
       <div>
-        <h2>Start the sentence. We'll finish it together.</h2>
+        <h2>Get in touch</h2>
+        <p className="intro">
+          Have a job, a project or a question? Send me a message.
+        </p>
         <label htmlFor="message">Your message</label>
         <textarea
           id="message"

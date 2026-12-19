@@ -4,7 +4,7 @@ Personal site for Ayomide Asaniyan: work experience, projects, and musings.
 
 ## Stack
 
-Vite + React 19 + TypeScript + Tailwind CSS v4, React Router for routing, GSAP and Lenis for scroll and animation, Sanity for the blog.
+Vite + React 19 + TypeScript + Tailwind CSS v4, React Router for routing, Lenis for smooth scrolling, Sanity for the blog.
 
 ## Scripts
 

@@ -8,8 +8,8 @@ const NotFound = () => {
     <main className="site">
       <SiteHeader />
       <section className="lost">
-        <h1>This page isn't in either copy.</h1>
-        <p>The link may be old, or the address may have a typo.</p>
+        <h1>Page not found</h1>
+        <p>The link may be old or mistyped.</p>
         <Link className="button" to="/">
           Go to the homepage
         </Link>

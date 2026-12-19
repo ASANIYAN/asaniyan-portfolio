@@ -28,6 +28,16 @@ const fallbackPosts: PostListItem[] = [
   },
 ];
 
+// The homepage is for everyone, so these say it more simply than the post does.
+const plainSummaries: Record<string, string> = {
+  "designing-ligature-frontend-decisions-tradeoffs-lessons":
+    "I mocked up the same word game five ways, then changed my mind about how the board should help you.",
+  "every-client-request-is-just-a-claim":
+    "The obvious fix for my sign-in page would have let strangers into other people's accounts.",
+  "building-meridian-real-time-collaboration":
+    "What I learned by building my own small version of Google Docs.",
+};
+
 const Writing = () => {
   const { data } = useQuery({
     queryKey: ["posts"],
@@ -38,11 +48,15 @@ const Writing = () => {
     },
   });
   const posts = data?.length ? data : fallbackPosts;
+  const latest = posts.slice(0, 3).map((post) => ({
+    ...post,
+    excerpt: plainSummaries[post.slug] ?? post.excerpt,
+  }));
 
   return (
     <section className="section" id="writing">
-      <h2>I write down what I got wrong, too</h2>
-      <PostList posts={posts.slice(0, 3)} />
+      <h2>Writing</h2>
+      <PostList posts={latest} />
       {posts.length > 3 && (
         <Link className="cv-link" to="/blog">
           Read all {posts.length} posts

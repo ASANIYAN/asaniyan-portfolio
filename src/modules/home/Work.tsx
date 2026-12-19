@@ -1,27 +1,19 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import ClaimGame from "./ClaimGame";
 
 type ProjectProps = {
   name: string;
   summary: string;
   links: { label: string; href: string }[];
-  note: ReactNode;
   flip?: boolean;
-  children: ReactNode;
+  /** A picture or demo. Without one, the project is text only. */
+  children?: ReactNode;
 };
 
-const Project = ({
-  name,
-  summary,
-  links,
-  note,
-  flip,
-  children,
-}: ProjectProps) => (
+const Project = ({ name, summary, links, flip, children }: ProjectProps) => (
   <article className={flip ? "project flip" : "project"}>
+    {children && <div className="media">{children}</div>}
     <div>
-      {children}
       <h3>{name}</h3>
       <p>{summary}</p>
       <nav aria-label={`${name} links`}>
@@ -32,100 +24,111 @@ const Project = ({
         ))}
       </nav>
     </div>
-    <aside>
-      <b>My note</b>
-      {note}
-    </aside>
   </article>
 );
 
 // Cropped to 16:10 in CSS, whatever the file's own height.
-const Screenshot = ({ src, alt }: { src: string; alt: string }) => (
-  <img src={src} alt={alt} width={1440} height={900} loading="lazy" />
+const Screenshot = ({ file, alt }: { file: string; alt: string }) => (
+  <img
+    src={`/images/projects/${file}`}
+    alt={alt}
+    width={1440}
+    height={900}
+    loading="lazy"
+  />
 );
 
 const Work = () => (
   <section className="section" id="work">
-    <h2>Projects, with my notes in the margin</h2>
+    <h2>Things I've built</h2>
 
     <Project
-      name="Meridian"
-      summary="A shared document where everyone's changes appear as they type, with an AI assistant that edits alongside you. The plug at the top of this page is a small version of it."
+      name="Paper Trail"
+      summary="When your appraisal comes round, you've forgotten half of what you did. Paper Trail is where you write it down the day it happens and keep the proof next to it. At the end of the year you hand the whole thing in as a Word, PDF or PowerPoint file."
       links={[
-        { label: "Open it", href: "https://meri-dian.vercel.app" },
-        {
-          label: "Read the code",
-          href: "https://github.com/ASANIYAN/Meridian",
-        },
+        { label: "Visit it", href: "https://paper-trail-web-two.vercel.app/" },
       ]}
-      note={
-        <>
-          I built it specifically to understand how tools like Google Docs and
-          Figma actually work under the hood.
-          <br />
-          <Link to="/blog/building-meridian-real-time-collaboration">
-            From my post on Meridian
-          </Link>
-        </>
-      }
     >
       <Screenshot
-        src="/images/projects/meridian.jpg"
-        alt="Meridian collaborative editor home page"
+        file="paper-trail.jpg"
+        alt="Paper Trail home page: a path of papers leading back through the year"
       />
     </Project>
 
     <Project
       flip
       name="Ligature"
-      summary="Send a friend one link and play a full word game together, with no sign-up. Your move lands straight away, and the server decides if it counts."
+      summary="Scrabble with a friend. You send them a link and you're both playing, with no sign-up. The game works out every score itself, so nobody can cheat."
       links={[
         {
-          label: "Play the real one",
+          label: "Play it",
           href: "https://ligature-server.onrender.com/",
         },
-        {
-          label: "Read the code",
-          href: "https://github.com/ASANIYAN/Ligature",
-        },
+        { label: "See the code", href: "https://github.com/ASANIYAN/Ligature" },
       ]}
-      note={
-        <>
-          The client's answer is never believed. It's just never asked to
-          matter.
-          <br />
-          <Link to="/blog/every-client-request-is-just-a-claim">
-            From my post on trust
-          </Link>
-        </>
-      }
     >
       <ClaimGame />
     </Project>
 
     <Project
       name="Unred"
-      summary="An online magazine for a client in entertainment. Their editors take a story from draft to published without touching code."
+      summary="An online magazine for a client in entertainment. The editors write, check and publish their own stories without having to call me."
       links={[{ label: "Read it", href: "https://unred.co" }]}
-      note="The brief came with real deadlines and a real editorial team, so the CMS structure mattered as much as the front end."
     >
-      <Screenshot
-        src="/images/projects/unred.jpg"
-        alt="Unred online magazine home page"
-      />
+      <Screenshot file="unred.jpg" alt="Unred magazine home page" />
     </Project>
 
-    <p className="also">
-      I also built <a href="https://recall-pi-six.vercel.app">Recall</a>,
-      flashcards that work offline,{" "}
-      <a href="https://lyncss.vercel.app/">Lyncs</a>, a link shortener,{" "}
-      <a href="https://magikinterior.com/">MagikInterior</a>, which redesigns a
-      room from a photo, and{" "}
-      <a href="https://github.com/ASANIYAN/payment-gateway">
-        a practice payment system
-      </a>{" "}
-      that won't charge you twice.
-    </p>
+    <div className="more">
+      <Project
+        name="Recall"
+        summary="Flashcards for learning to code. There are no streaks and no points. A card counts as mastered after a long run of right answers, and one slip sends it back. It works with no internet."
+        links={[
+          { label: "Try it", href: "https://recall-pi-six.vercel.app" },
+          { label: "See the code", href: "https://github.com/ASANIYAN/recall" },
+        ]}
+      >
+        <Screenshot
+          file="recall.jpg"
+          alt="Recall home page with a flashcard to try"
+        />
+      </Project>
+
+      <Project
+        name="MagikInterior"
+        summary="Take a photo of your room, pick a style, and see it redone. The AI is slow and sometimes fails, so most of my work went into the wait: showing you what's happening and never freezing the page."
+        links={[{ label: "Visit it", href: "https://magikinterior.com/" }]}
+      >
+        <Screenshot
+          file="magikinterior.jpg"
+          alt="MagikInterior home page with a redesigned bedroom"
+        />
+      </Project>
+
+      <Project
+        name="Lyncs"
+        summary="It makes long links short and counts who clicks. The counting happens after you've already been sent on, so nobody sits waiting for it."
+        links={[
+          { label: "Visit it", href: "https://lyncss.vercel.app/" },
+          {
+            label: "See the code",
+            href: "https://github.com/ASANIYAN/Lyncs-backend",
+          },
+        ]}
+      >
+        <Screenshot file="lyncs.jpg" alt="Lyncs sign-up page" />
+      </Project>
+
+      <Project
+        name="Payments, for practice"
+        summary="A practice project to learn how payments work. It makes sure nobody is charged twice, and it handles payments that get stuck halfway. It has never used real money."
+        links={[
+          {
+            label: "See the code",
+            href: "https://github.com/ASANIYAN/payment-gateway",
+          },
+        ]}
+      />
+    </div>
   </section>
 );
 

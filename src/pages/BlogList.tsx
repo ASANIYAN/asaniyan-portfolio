@@ -7,7 +7,11 @@ import { usePageTitle } from "@/lib/usePageTitle";
 
 const BlogList = () => {
   usePageTitle("Writing");
-  const { data: posts, isPending, isError } = useQuery({
+  const {
+    data: posts,
+    isPending,
+    isError,
+  } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchPosts,
   });
@@ -17,10 +21,7 @@ const BlogList = () => {
       <SiteHeader />
       <section className="page-head">
         <h1>Writing</h1>
-        <p>
-          How I build things, what I got wrong along the way, and what I'd do
-          again.
-        </p>
+        <p>Notes on things I've built.</p>
         {isPending && <p className="message">Loading posts…</p>}
         {isError && (
           <p className="message" role="alert">

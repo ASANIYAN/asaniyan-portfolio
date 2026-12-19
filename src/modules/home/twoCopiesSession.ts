@@ -1,7 +1,7 @@
 import { ReplicatedText, type Run } from "./replicatedText";
 
 const SENTENCE =
-  "I'm Ayomide, a software engineer. I keep everyone's work safe, even when the connection drops.";
+  "I'm Ayomide, a software engineer with over 3 years of experience. I build web apps for payments, healthcare and online shops.";
 
 export type Status =
   | "connected"
@@ -33,6 +33,8 @@ export class TwoCopiesSession {
   private myCaret: number | null = null;
   private status: Status = "connected";
   private finished = false;
+  /** What is left of the phrase Ayomide is typing right now. */
+  private unfinished: { index: number; text: string } | null = null;
   /** Bumped to cancel any typing in progress. */
   private turn = 0;
   private listeners = new Set<() => void>();
@@ -107,8 +109,8 @@ export class TwoCopiesSession {
     this.publish();
     const mine = this.typeMyEdits(turn, 75, 500);
     await wait(650);
-    let index = this.you.text.indexOf("work");
-    for (const char of "hard ") {
+    let index = this.you.text.indexOf("web apps");
+    for (const char of "and maintain ") {
       if (turn !== this.turn) return;
       this.you.insert(index++, char);
       this.yourCaret = index;
@@ -128,8 +130,13 @@ export class TwoCopiesSession {
     this.publish();
   }
 
+  /** Stop the scripted typing, but never halfway through a phrase. */
   cancel() {
     this.turn++;
+    if (this.unfinished) {
+      this.me.insert(this.unfinished.index, this.unfinished.text);
+      this.unfinished = null;
+    }
     this.yourCaret = this.myCaret = null;
   }
 
@@ -153,15 +160,18 @@ export class TwoCopiesSession {
 
   private async typeMyEdits(turn: number, pace: number, delay: number) {
     await wait(delay);
-    for (const [before, words] of [
-      ["software", "full-stack "],
-      ["keep ", "always "],
+    for (const [after, words] of [
+      ["Ayomide, a", " full-stack"],
+      ["web apps", " and APIs"],
     ]) {
-      let index = this.me.text.indexOf(before);
-      if (index < 0) continue;
-      for (const char of words) {
+      const found = this.me.text.indexOf(after);
+      if (found < 0) continue;
+      let index = found + after.length;
+      for (let typed = 0; typed < words.length; typed++) {
         if (turn !== this.turn) return;
-        this.me.insert(index++, char);
+        this.me.insert(index++, words[typed]);
+        const rest = words.slice(typed + 1);
+        this.unfinished = rest ? { index, text: rest } : null;
         this.myCaret = index;
         this.publish();
         await wait(pace);

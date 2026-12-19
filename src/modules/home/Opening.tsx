@@ -21,32 +21,30 @@ const BUTTON: Record<Status, string> = {
 };
 
 const YOUR_NOTE: Record<Status, string> = {
-  connected: "Connected. Anything you type shows up on the other side.",
-  offline: "You're offline. Change some words, then plug back in.",
-  "offline-edited":
-    "You're offline. Your changes are safe here, and Ayomide can't see them yet.",
-  demo: "The connection just dropped. We both keep writing.",
-  "demo-merged": "Back together. Both copies match, and nobody lost a word.",
-  merged: "Both copies match. The green words are the ones Ayomide added.",
-  "merged-edited":
-    "Both copies match. Your words are in rust, Ayomide's are in green.",
+  connected: "Go on, change a word. I'll see it on my side.",
+  offline: "We're cut off. Change something anyway, then plug back in.",
+  "offline-edited": "I can't see that yet. Plug back in when you're done.",
+  demo: "The internet just dropped. We both keep typing.",
+  "demo-merged": "It's back, and we both kept our words.",
+  merged: "We match again. The green words are mine.",
+  "merged-edited": "We match again. Yours are in red, mine are in green.",
 };
 
 function myNote(status: Status, finished: boolean) {
   switch (status) {
     case "connected":
-      return "Pull the plug and I'll make a change of my own.";
+      return "Pull the plug and I'll change something too.";
     case "demo":
       return "";
     case "demo-merged":
-      return "Pull the plug yourself and see.";
+      return "Your turn. Pull the plug.";
     case "offline":
     case "offline-edited":
       return finished
-        ? "Two changes made. You can't see them on your side until we reconnect."
-        : "I'm offline too.";
+        ? "I've added two things. You'll see them when we're back."
+        : "Hang on, I'm typing.";
     default:
-      return "Changes from both sides made it.";
+      return "Nobody had to start over.";
   }
 }
 
@@ -137,11 +135,11 @@ const Opening = () => {
 
   return (
     <section ref={sectionRef} className="opening" aria-label="Introduction">
-      <h1 className="sr-only">Ayomide Asaniyan, software engineer</h1>
+      <h1 className="sr-only">Ayomide Asaniyan, software engineer in Lagos</h1>
       <SiteHeader />
       <div className="pane you">
         <label className="who" htmlFor="your-copy">
-          Your copy. Go ahead, edit it.
+          Your side
         </label>
         <div className="sheet">
           <div className="ink" aria-hidden="true">
@@ -170,7 +168,7 @@ const Opening = () => {
         </p>
       </div>
       <div className="pane me">
-        <p className="who">Ayomide's copy</p>
+        <p className="who">My side</p>
         <div className="sheet">
           <div className="ink">
             <Ink {...me} by="me" />
