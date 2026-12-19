@@ -1,5 +1,5 @@
 import { createClient } from "@sanity/client";
-import imageUrlBuilder, { type SanityImageSource } from "@sanity/image-url";
+import { createImageUrlBuilder, type SanityImageSource } from "@sanity/image-url";
 
 const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || "5f85eaf7";
 const dataset = import.meta.env.VITE_SANITY_DATASET || "production";
@@ -12,7 +12,7 @@ export const sanityClient = createClient({
   useCdn: true,
 });
 
-const builder = imageUrlBuilder(sanityClient);
+const builder = createImageUrlBuilder(sanityClient);
 
 export function urlFor(source: SanityImageSource) {
   return builder.image(source);
@@ -57,3 +57,5 @@ export const postBySlugQuery = `*[_type == "post" && slug.current == $slug && de
   ${postFields},
   body
 }`;
+
+export const fetchPosts = () => sanityClient.fetch<PostSummary[]>(postsQuery);

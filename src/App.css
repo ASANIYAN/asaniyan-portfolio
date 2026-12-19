@@ -1,8 +1,0 @@
-#heroHeading {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-}
-
-.char {
-  transform: translateY(350px);
-  transition: transform 0.5s;
-}

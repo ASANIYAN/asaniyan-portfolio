@@ -5,7 +5,6 @@ import {
 } from "shiki/core";
 import { createOnigurumaEngine } from "shiki/engine/oniguruma";
 import githubLight from "shiki/themes/github-light.mjs";
-import githubDark from "shiki/themes/github-dark.mjs";
 import typescript from "shiki/langs/typescript.mjs";
 import javascript from "shiki/langs/javascript.mjs";
 import tsx from "shiki/langs/tsx.mjs";
@@ -32,7 +31,7 @@ let highlighterPromise: Promise<HighlighterCore> | null = null;
 function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighterCore({
-      themes: [githubLight, githubDark],
+      themes: [githubLight],
       langs: [typescript, javascript, tsx, jsx, css, bash, json, markdown],
       engine: createOnigurumaEngine(import("shiki/wasm")),
     });
@@ -61,8 +60,7 @@ const CodeBlock = ({ code, language }: CodeBlockProps) => {
       setHtml(
         highlighter.codeToHtml(code, {
           lang,
-          themes: { light: "github-light", dark: "github-dark" },
-          defaultColor: false,
+          theme: "github-light",
         })
       );
     });
@@ -74,7 +72,7 @@ const CodeBlock = ({ code, language }: CodeBlockProps) => {
 
   if (!html) {
     return (
-      <pre className="label-mono text-sm bg-surface border border-black p-4 my-6 overflow-x-auto">
+      <pre className="code">
         <code>{code}</code>
       </pre>
     );
@@ -82,7 +80,7 @@ const CodeBlock = ({ code, language }: CodeBlockProps) => {
 
   return (
     <div
-      className="label-mono text-sm border border-black p-4 my-6 overflow-x-auto [&_pre]:!bg-transparent [&_pre]:!m-0"
+      className="code"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
